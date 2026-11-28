@@ -34,6 +34,18 @@ const arrayNoPrices = [
   "Our current price list is being updated. Please request the cost from a specialist",
   "Oops, the price tag seems to be hiding! Try refreshing the page in a few seconds",
 ];
+const errorArray = [
+  "Oops, sorry, there’s some kind of error",
+  "Event not found or has been removed",
+  "Something went wrong on our side",
+  "The request took too long to respond",
+  "Couldn't load event information",
+  "Ticket information is currently unavailable",
+  "No internet connection",
+  "Access to this event is restricted",
+  "Failed to render event card",
+  "Invalid event schedule data",
+];
 const handleEventModalOpen = async (event) => {
   const eventId = event.target.closest(".event__item").dataset.id;
   if (!eventId) return;
@@ -44,8 +56,11 @@ const handleEventModalOpen = async (event) => {
     await renderTextModal(normaEvent[0]);
     body.classList.add("no-scroll");
   } catch (error) {
+    const rnm = Math.floor(Math.random() * (max - min + 1) + min);
     body.classList.add("no-scroll");
-    const errorHtml = madeMarkup(error);
+    const errors = [];
+    errors.push(errorArray[rnm], error);
+    const errorHtml = madeMarkup({ title: errorArray[rnm], about: error });
     errorModal.innerHTML = "";
     errorModal.insertAdjacentHTML("beforeend", errorHtml);
     errorBackdrop.classList.remove("is-hidden");
