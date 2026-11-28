@@ -3,6 +3,7 @@ import countryList from "bundle-text:../../../src/templates/country.hbs";
 import { countries } from "../data/countries";
 import { renderCountryEvents } from "./event.js";
 const body = document.querySelector("body");
+const min = 0;
 
 const errorArray = [
   "Oops, sorry, there’s some kind of error",
@@ -16,6 +17,7 @@ const errorArray = [
   "Failed to render event card",
   "Invalid event schedule data",
 ];
+const max = errorArray.length;
 const errorBackdrop = document.querySelector(".error-backdrop");
 const errorModal = document.querySelector(".error-text-container");
 
