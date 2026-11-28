@@ -1,9 +1,24 @@
-import Handlebars from 'handlebars';
-import tempalteEventList from 'bundle-text:../../../src/templates/event.hbs';
-import bonusEvent from 'bundle-text:../../templates/bonus.hbs';
-import { getEvents, getEventByCountry, getEventByName } from '../api.js';
-const bonus = document.querySelector('.bonus__list');
+import Handlebars from "handlebars";
+import tempalteEventList from "bundle-text:../../../src/templates/event.hbs";
+import bonusEvent from "bundle-text:../../templates/bonus.hbs";
+import { getEvents, getEventByCountry } from "../api.js";
+const bonus = document.querySelector(".bonus__list");
+const errorBackdrop = document.querySelector(".error-backdrop");
+const body = document.querySelector("body");
 
+const errorModal = document.querySelector(".error-text-container");
+const errorArray = [
+  "Oops, sorry, there’s some kind of error",
+  "Event not found or has been removed",
+  "Something went wrong on our side",
+  "The request took too long to respond",
+  "Couldn't load event information",
+  "Ticket information is currently unavailable",
+  "No internet connection",
+  "Access to this event is restricted",
+  "Failed to render event card",
+  "Invalid event schedule data",
+];
 const eventMakeMurkup = Handlebars.compile(tempalteEventList);
 
 const min = 0;
@@ -25,7 +40,14 @@ const renderSections = async () => {
       bonus.append(event);
     }
   } catch (error) {
-    console.log('Відбулася помилка: ', error);
+    const rnm = Math.floor(Math.random() * (max - min + 1) + min);
+    body.classList.add("no-scroll");
+    const errors = [];
+    errors.push(errorArray[rnm], error);
+    const errorHtml = madeMarkup({ title: errorArray[rnm], about: error });
+    errorModal.innerHTML = "";
+    errorModal.insertAdjacentHTML("beforeend", errorHtml);
+    errorBackdrop.classList.remove("is-hidden");
   }
 };
 
@@ -83,3 +105,17 @@ export const renderNameEvent = async name => {
   const eventHtml = eventMakeMurkup(normalizeDate(data));
   eventList.innerHTML = eventHtml;
 };
+const handleCloseErrorModal = (event) => {
+  if (event.target.closest(".error-container")) return;
+  errorBackdrop.classList.add("is-hidden");
+  body.classList.remove("no-scroll");
+};
+const errorCloser = document.querySelector(".error-closer");
+errorBackdrop.addEventListener("click", handleCloseErrorModal);
+
+const handleCloseErrorModalByBtn = () => {
+  errorBackdrop.classList.add("is-hidden");
+  errorModal.innerHTML = "";
+  body.classList.remove("no-scroll");
+};
+errorCloser.addEventListener("click", handleCloseErrorModalByBtn);

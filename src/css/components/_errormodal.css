@@ -2,7 +2,7 @@
   overflow: hidden;
 }
 .error-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-color: var(--colorBgPrimary);
   display: flex;
@@ -23,12 +23,10 @@
 }
 .error-closer {
   width: 25px;
+  height: 25px;
   position: absolute;
   right: 30px;
   top: 30px;
-
-  width: 25px;
-  height: 25px;
   background-color: var(--colorBgSecondary);
   transition: transform 500ms ease-in;
   &&:active {

@@ -18,23 +18,19 @@
 }
 
 .modal {
+  padding: 65px 30px;
   position: relative;
   background-color: var(--colorBgSecondary);
   border-top-left-radius: 300px;
   border-bottom-right-radius: 300px;
-  width: 930px;
-  height: 1025px;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  max-width: 950px;
+  min-height: 1025px;
 }
-.modal-closer {
-  width: 25px;
-  position: absolute;
-  right: 30px;
-  top: 30px;
-}
+
 .small-modal-photo {
   width: 132px;
   height: 132px;
@@ -49,11 +45,10 @@
   padding-bottom: 40px;
 }
 .modal-text-info {
+  max-width: 450px;
   display: flex;
   justify-content: center;
-  padding-bottom: 45px;
   flex-direction: column;
-  max-width: 450px;
 }
 
 .large-modal-photo {
@@ -111,17 +106,33 @@
   color: var(--colorBgButtons);
   width: 265px;
 }
+.modal-closer {
+  padding: 0;
+  border-radius: 0;
+  background-color: inherit;
+
+  width: 25px;
+  position: absolute;
+  right: 30px;
+  top: 30px;
+}
 @media (max-width: 1023) {
   .modal {
-    width: 595px;
+    max-width: 600px;
+    min-height: 830px;
+    padding: 30px 50px;
+  }
+  .small-modal-photo {
+    width: 70px;
+    height: 70px;
   }
   .large-modal-photo {
     width: 235px;
     height: 415px;
   }
   .modal-text-info {
+    max-width: 265px;
     align-items: center;
-    width: 265px;
   }
   .modal-title {
     font-size: 20px;
@@ -136,11 +147,12 @@
   .modal {
     border-top-left-radius: 150px;
     border-bottom-right-radius: 150px;
-    width: 280px;
-    height: 915px;
     padding-bottom: 100px;
   }
-
+  .small-modal-photo {
+    width: 100px;
+    height: 100px;
+  }
   .large-modal-photo {
     display: none;
   }
@@ -149,7 +161,8 @@
     padding-bottom: 0;
   }
   .modal-text-info {
-    width: 245px;
+    padding-bottom: 25px;
+    max-width: 245px;
     text-align: center;
   }
   .modal-title {
