@@ -84,7 +84,6 @@ const normalizeEvent = (data, id) => {
   console.log(event);
   normalizedEvents.push(event);
 };
-
 export const renderEventsSection = async ({ page = 1, size = 20 } = {}) => {
   const eventList = document.querySelector(".event__list");
   if (!eventList) return 1;
