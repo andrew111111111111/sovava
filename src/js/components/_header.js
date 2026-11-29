@@ -32,3 +32,4 @@ headerInput.addEventListener("input", async (e) => {
     console.log(err);
   }
 })
+console.log("hi!")
