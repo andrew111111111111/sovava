@@ -1,10 +1,13 @@
 import Handlebars from "handlebars";
 import tempalteEventList from "bundle-text:../../../src/templates/event.hbs";
+import templateError from "bundle-text:../../../src/templates/error.hbs";
+
 import bonusEvent from "bundle-text:../../templates/bonus.hbs";
-import { getEvents, getEventByCountry } from "../api.js";
+import { getEvents, getEventByCountry, getEventByName } from "../api.js";
 const bonus = document.querySelector(".bonus__list");
 const errorBackdrop = document.querySelector(".error-backdrop");
 const body = document.querySelector("body");
+const madeMarkup = Handlebars.compile(templateError);
 
 const errorModal = document.querySelector(".error-text-container");
 const errorArray = [
@@ -81,7 +84,6 @@ const normalizeEvent = (data, id) => {
   console.log(event);
   normalizedEvents.push(event);
 };
-
 export const renderEventsSection = async ({ page = 1, size = 20 } = {}) => {
   const eventList = document.querySelector(".event__list");
   if (!eventList) return 1;

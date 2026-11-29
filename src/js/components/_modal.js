@@ -225,13 +225,11 @@ const loaderCloser = document.querySelector(".loader-closer");
 
 const handleCloseLoadModal = () => {
   loadBack.classList.add("is-hidden");
-  body.classList.remove("no-scroll");
 };
 loaderCloser.addEventListener("click", handleCloseLoadModal);
 
 const handleCloseLoadModalByBack = () => {
   loadBack.classList.add("is-hidden");
-  body.classList.remove("no-scroll");
 };
 
 loadBack.addEventListener("click", handleCloseLoadModalByBack);

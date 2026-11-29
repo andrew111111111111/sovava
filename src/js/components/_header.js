@@ -1,7 +1,9 @@
 import Handlebars from "handlebars";
 import countryList from "bundle-text:../../../src/templates/country.hbs";
+import templateError from "bundle-text:../../../src/templates/error.hbs";
+
 import { countries } from "../data/countries";
-import { renderCountryEvents } from "./event.js";
+import { renderCountryEvents, renderNameEvent } from "./event.js";
 const body = document.querySelector("body");
 const min = 0;
 
@@ -17,6 +19,8 @@ const errorArray = [
   "Failed to render event card",
   "Invalid event schedule data",
 ];
+const madeMarkup = Handlebars.compile(templateError);
+
 const max = errorArray.length;
 const errorBackdrop = document.querySelector(".error-backdrop");
 const errorModal = document.querySelector(".error-text-container");
@@ -38,7 +42,6 @@ select.addEventListener("change", async () => {
     await renderCountryEvents(select.value);
   } catch (error) {
     const rnm = Math.floor(Math.random() * (max - min + 1) + min);
-    body.classList.add("no-scroll");
     const errors = [];
     errors.push(errorArray[rnm], error);
     const errorHtml = madeMarkup({ title: errorArray[rnm], about: error });
@@ -48,26 +51,22 @@ select.addEventListener("change", async () => {
   }
 });
 
-const handleCloseErrorModal = (event) => {
-  if (event.target.closest(".error-container")) return;
-  errorBackdrop.classList.add("is-hidden");
-  body.classList.remove("no-scroll");
-};
-const errorCloser = document.querySelector(".error-closer");
-errorBackdrop.addEventListener("click", handleCloseErrorModal);
-
+const headerInput = document.querySelector(".header-input");
 
 headerInput.addEventListener("input", async (e) => {
   try {
     await renderNameEvent(headerInput.value);
-  } catch (err) {
-    console.log(err);
+  } catch (error) {
+    console.log(error);
+    const rnm = Math.floor(Math.random() * (max - min + 1) + min);
+    const errors = [];
+    errors.push(errorArray[rnm], error);
+    const errorHtml = madeMarkup({ title: errorArray[rnm], about: error });
+    errorModal.innerHTML = "";
+    errorModal.insertAdjacentHTML("beforeend", errorHtml);
+    errorBackdrop.classList.remove("is-hidden");
   }
-})
+});
 
-const handleCloseErrorModalByBtn = () => {
-  errorBackdrop.classList.add("is-hidden");
-  errorModal.innerHTML = "";
-  body.classList.remove("no-scroll");
-};
-errorCloser.addEventListener("click", handleCloseErrorModalByBtn);
+console.log("all right!");
+
