@@ -56,6 +56,15 @@ const handleCloseErrorModal = (event) => {
 const errorCloser = document.querySelector(".error-closer");
 errorBackdrop.addEventListener("click", handleCloseErrorModal);
 
+
+headerInput.addEventListener("input", async (e) => {
+  try {
+    await renderNameEvent(headerInput.value);
+  } catch (err) {
+    console.log(err);
+  }
+})
+
 const handleCloseErrorModalByBtn = () => {
   errorBackdrop.classList.add("is-hidden");
   errorModal.innerHTML = "";
