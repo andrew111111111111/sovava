@@ -54,11 +54,8 @@ const renderPagination = async () => {
 const loadPage = async (page) => {
   try {
     const eventList = document.querySelector(".event__list");
-
     const events = await getEvents();
-
     let totalPages = events.page.totalPages;
-
     if (totalPages > 50) {
       totalPages = 50;
     }
