@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang=en><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Event booster</title><link rel=icon href=Event-Booster-logo.4701cc6d.png><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel=stylesheet><script type=module src=sovava.1f23aec3.js></script><link rel=stylesheet href=sovava.75917eb6.css><body>
+<!DOCTYPE html><html lang=en><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>Event booster</title><link rel=icon href=Event-Booster-logo.4701cc6d.png><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&amp;display=swap" rel=stylesheet><script type=module src=sovava.a52c4bfe.js></script><link rel=stylesheet href=sovava.aaf1a1ec.css><body>
     <header class=header>
       <header class=header>
   <a href=#><img src=logo.d97fd98b.png alt=logo class=logo></a>
@@ -40,14 +40,16 @@
         <h3 class=modal-title>INFO</h3>
         <p class="modal-text text-info"></p>
         <h3 class=modal-title>WHEN</h3>
-        <p class="modal-text text-time">
-          <span class=text-time-span></span>
-        </p>
+        <div class=text-time-box>
+          <p class="modal-text text-time"></p>
+          <p class="modal-text text-time-span"></p>
+        </div>
 
         <h3 class=modal-title>WHERE</h3>
-        <p class="modal-text text-place">
-          <span class=text-place-span></span>
-        </p>
+        <div class=text-place-box>
+          <p class="modal-text text-place"></p>
+          <p class="modal-text text-place-span"></p>
+        </div>
 
         <h3 class=modal-title>WHO</h3>
         <p class="modal-text text-people"></p>
@@ -56,7 +58,7 @@
         <p class="modal-price modal-price-def modal-text"></p>
         <button class="modal-btn normal-price">BUY TICKETS</button>
         <p class="modal-price modal-price-vip modal-text vip-price"></p>
-        <button class="modal-btn vip-price">BUY TICKETS</button>
+        <button class="modal-btn vip-price-btn">BUY TICKETS</button>
       </div>
     </div>
     <button class="modal-btn modal-more">MORE FROM THIS AUTHOR</button>
@@ -76,10 +78,21 @@
 
       <div class="error-backdrop is-hidden">
         <div class=error-container>
-          <button class=error-closer>
+          <button class="error-closer modal-btn modal-closer">
             <img src=close.ffad4e77.svg alt="press to close">
           </button>
           <div class=error-text-container></div>
+        </div>
+      </div>
+      <div class="backdrop-load is-hidden">
+        <div class=modal-loading>
+          <button class="loader-closer modal-btn modal-closer">
+            <img src=close.ffad4e77.svg alt="press to close">
+          </button>
+          <div class=loader>
+            <img src=loader.42732797.svg alt=loading>
+          </div>
+          <p class="loader-text modal-text"></p>
         </div>
       </div>
     </main>
