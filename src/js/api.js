@@ -19,11 +19,16 @@ export const getEventByCountry = async (country) => {
   return response.json();
 };
 
-export const getEventByName = async name => {
-  const response = await fetch(
-    `${baseUrl}.json?keyword=${name}&apikey=${key}`
-  );
-  if (!response.ok) throw Error('Get api error: ' + response.statusText);
+export const getEventByName = async (name) => {
+  const response = await fetch(`${baseUrl}.json?keyword=${name}&apikey=${key}`);
+  if (!response.ok) throw Error("Get api error: " + response.statusText);
   return response.json();
 };
 
+export const getEventByPage = async (page) => {
+  const response = await fetch(
+    `${baseUrl}.json?&apikey=${key}&page=${page}&size=20`,
+  );
+  if (!response.ok) throw Error("Get api error: " + response.statusText);
+  return response.json();
+};

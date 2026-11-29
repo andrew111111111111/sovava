@@ -7,7 +7,6 @@
   inset: 0;
   z-index: 10;
   transition: opacity 200ms ease-in;
-  display: flex;
   justify-content: center;
   display: flex;
   align-items: center;
@@ -18,6 +17,7 @@
 }
 
 .modal {
+  overflow: hidden;
   padding: 65px 30px;
   position: relative;
   background-color: var(--colorBgSecondary);
@@ -28,7 +28,7 @@
   align-items: center;
   flex-direction: column;
   max-width: 950px;
-  min-height: 1025px;
+  max-height: 90vh;
 }
 
 .small-modal-photo {
@@ -36,6 +36,8 @@
   height: 132px;
   border-radius: 50%;
   overflow: hidden;
+  display: flex;
+  justify-content: center;
 }
 .modal-info {
   padding-top: 40px;
@@ -69,6 +71,16 @@
   padding-bottom: 20px;
   font-size: 18px;
   color: var(--colorBgPrimary);
+}
+.text-time-box,
+.text-place-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.text-place,
+.text-time {
+  padding-bottom: 0;
 }
 .modal-price {
   padding-top: 7px;
@@ -119,7 +131,6 @@
 @media (max-width: 1023) {
   .modal {
     max-width: 600px;
-    min-height: 830px;
     padding: 30px 50px;
   }
   .small-modal-photo {
@@ -176,4 +187,37 @@
   .modal-more {
     padding: 10px 3px;
   }
+}
+.backdrop-load {
+  inset: 0;
+  position: fixed;
+  background-color: var(--colorBgPrimary);
+  z-index: 12;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+.backdrop-load.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-loading {
+  padding: 65px 30px;
+  position: relative;
+  background-color: var(--colorBgSecondary);
+  border-top-left-radius: 300px;
+  border-bottom-right-radius: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 450px;
+}
+.loader {
+  width: 100px;
+  height: 100px;
+}
+.loader.is-hidden {
+  display: none;
 }
